@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Así es Nata</title>
+  <meta name="description" content="Historia, fotos, videos y redes de Nata: artista, manicurista y tatuadora.">
+
+  <!-- Tipografías: títulos (Pacifico y Playfair Display) y texto (Quicksand) -->
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Playfair+Display:ital,wght@0,600;1,500&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Íconos de redes sociales -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    /* ===== PALETA CÁLIDA (cámbiala aquí si quieres otros tonos) ===== */
+    :root {
+      --crema: #FFF6EC;
+      --arena: #F7E3CF;
+      --durazno: #F4A261;
+      --terracota: #C8553D;
+      --mostaza: #E9C46A;
+      --rosa: #E8A598;
+      --cafe: #5C3D2E;
+      --blanco: #FFFFFF;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Quicksand', sans-serif;
+      background: var(--crema);
+      color: var(--cafe);
+      line-height: 1.7;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      margin: 0 0 .5rem;
+    }
+
+    img { max-width: 100%; display: block; }
+
+    section {
+      padding: 5rem 8%;
+      scroll-margin-top: 90px; /* para que el menú fijo no tape el título */
+    }
+    section.alt { background: var(--arena); }
+
+    .seccion-titulo {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    .seccion-titulo p { color: var(--terracota); font-style: italic; margin: 0; }
+
+    .btn {
+      display: inline-block;
+      background: var(--terracota);
+      color: var(--blanco);
+      padding: .8rem 1.8rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: background .2s, transform .2s;
+    }
+    .btn:hover { background: var(--cafe); transform: translateY(-2px); }
+
+    /* ===== MENÚ SUPERIOR ===== */
+    .encabezado {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: .8rem 6%;
+      background: rgba(255, 246, 236, .96);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 2px 12px rgba(92, 61, 46, .08);
+    }
+    .logo {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.8rem;
+      color: var(--terracota);
+      text-decoration: none;
+    }
+    .menu ul {
+      display: flex;
+      gap: 1.3rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .menu a {
+      color: var(--cafe);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .95rem;
+    }
+    .menu a:hover { color: var(--terracota); }
+    .boton-menu {
+      display: none;
+      background: none;
+      border: 0;
+      font-size: 1.6rem;
+      color: var(--cafe);
+      cursor: pointer;
+    }
+
+    /* ===== INICIO ===== */
+    .inicio {
+      min-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(135deg, var(--durazno) 0%, var(--terracota) 60%, var(--rosa) 100%);
+      color: var(--blanco);
+    }
+    .inicio h1 {
+      font-family: 'Pacifico', cursive;
+      font-weight: 400;
+      font-size: clamp(3.5rem, 11vw, 7rem);
+      margin: 0;
+      text-shadow: 0 4px 18px rgba(92, 61, 46, .35);
+    }
+    .inicio .subtitulo {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      margin: 1rem 0 2rem;
+    }
+    .inicio .btn { background: var(--crema); color: var(--terracota); }
+    .inicio .btn:hover { background: var(--mostaza); color: var(--cafe); }
+
+    /* ===== MI HISTORIA (DIARIO) ===== */
+    .entrada {
+      max-width: 720px;
+      margin: 0 auto 2.5rem;
+      background: var(--blanco);
+      border-radius: 18px;
+      padding: 1.8rem;
+      border-left: 6px solid var(--durazno);
+      box-shadow: 0 6px 22px rgba(92, 61, 46, .08);
+    }
+    .entrada .fecha {
+      color: var(--terracota);
+      font-weight: 700;
+      font-size: .8rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .entrada h3 { font-size: 1.6rem; margin-top: .3rem; }
+    .entrada .texto { white-space: pre-line; }
+    .entrada img,
+    .entrada .video-wrap { margin: 1rem 0; }
+    .entrada img { border-radius: 14px; width: 100%; }
+    .video-wrap iframe {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      border-radius: 14px;
+    }
+
+    /* ===== INSTAGRAM (COLLAGE) ===== */
+    .collage {
+      columns: 3 220px;
+      column-gap: 14px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .collage a {
+      display: block;
+      margin-bottom: 14px;
+      break-inside: avoid;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .collage img {
+      width: 100%;
+      transition: transform .35s ease;
+    }
+    .collage a:hover img { transform: scale(1.05); }
+
+    /* ===== VIDEOS ===== */
+    .videos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.8rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .videos .tarjeta {
+      background: var(--blanco);
+      border-radius: 18px;
+      padding: 1rem;
+      box-shadow: 0 6px 22px rgba(92, 61, 46, .08);
+    }
+    .videos iframe {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      border-radius: 12px;
+    }
+    .videos .pendiente {
+      aspect-ratio: 16 / 9;
+      display: grid;
+      place-items: center;
+      background: var(--arena);
+      border-radius: 12px;
+      color: var(--terracota);
+      font-style: italic;
+    }
+    .videos h3 { font-size: 1.1rem; margin: .8rem 0 0; }
+
+    /* ===== MANICURISTA Y TATUADORA ===== */
+    .dos-columnas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .tarjeta-texto {
+      background: var(--blanco);
+      border-radius: 18px;
+      padding: 2rem;
+      box-shadow: 0 6px 22px rgba(92, 61, 46, .08);
+    }
+    .tarjeta-texto .etiqueta {
+      color: var(--terracota);
+      font-weight: 700;
+      font-size: .8rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .tarjeta-texto p { white-space: pre-line; }
+
+    /* ===== CONTACTO Y REDES ===== */
+    .redes {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin: 2rem 0;
+    }
+    .redes a {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--terracota);
+      color: var(--blanco);
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      text-decoration: none;
+      transition: transform .2s, background .2s;
+    }
+    .redes a:hover {
+      background: var(--durazno);
+      transform: scale(1.12);
+    }
+    .contacto { text-align: center; }
+    .contacto a { color: var(--terracota); font-weight: 700; }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background: var(--cafe);
+      color: var(--crema);
+      font-size: .9rem;
+    }
+    footer .logo { color: var(--mostaza); font-size: 2rem; }
+
+    /* ===== MENÚ EN CELULAR ===== */
+    @media (max-width: 800px) {
+      .boton-menu { display: block; }
+      .menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--crema);
+        box-shadow: 0 8px 16px rgba(92, 61, 46, .1);
+      }
+      .menu.abierto { display: block; }
+      .menu ul {
+        flex-direction: column;
+        align-items: center;
+        padding: 1rem 0;
+        gap: .9rem;
+      }
+      section { padding: 4rem 6%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== MENÚ SUPERIOR ===== -->
+  <header class="encabezado">
+    <a href="#inicio" class="logo">Así es Nata</a>
+    <button class="boton-menu" id="botonMenu" aria-label="Abrir menú">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <nav class="menu" id="menu">
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#historia">Mi historia</a></li>
+        <li><a href="#instagram">Instagram</a></li>
+        <li><a href="#videos">Videos</a></li>
+        <li><a href="#manicure">Manicure</a></li>
+        <li><a href="#tatuajes">Tatuajes</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== INICIO ===== -->
+  <section id="inicio" class="inicio">
+    <h1>Así es Nata</h1>
+    <p class="subtitulo">Artista, manicurista y tatuadora. Aquí comparto lo que vivo, lo que creo y lo que voy aprendiendo.</p>
+    <a href="#historia" class="btn">Conoce mi historia</a>
+  </section>
+
+  <!-- ===== MI HISTORIA (DIARIO) =====
+       Para agregar una entrada, copia un bloque dentro de la lista "historia" más abajo en el script.
+       Puedes poner texto, foto, video o combinarlos. -->
+  <section id="historia">
+    <div class="seccion-titulo">
+      <h2>Mi historia</h2>
+      <p>Mi diario: momentos, procesos y reflexiones</p>
+    </div>
+    <div id="listaHistoria"></div>
+  </section>
+
+  <!-- ===== INSTAGRAM (COLLAGE) ===== -->
+  <section id="instagram" class="alt">
+    <div class="seccion-titulo">
+      <h2>Desde mi Instagram</h2>
+      <p>Un vistazo a mis últimas publicaciones</p>
+    </div>
+    <div class="collage" id="collage"></div>
+  </section>
+
+  <!-- ===== VIDEOS ===== -->
+  <section id="videos">
+    <div class="seccion-titulo">
+      <h2>Videos</h2>
+      <p>Mis videos y experiencias en movimiento</p>
+    </div>
+    <div class="videos" id="listaVideos"></div>
+  </section>
+
+  <!-- ===== MANICURISTA ===== -->
+  <section id="manicure" class="alt">
+    <div class="seccion-titulo">
+      <h2>Mi recorrido como manicurista</h2>
+    </div>
+    <div class="dos-columnas">
+      <div class="tarjeta-texto">
+        <p class="etiqueta">Cómo empecé</p>
+        <h3>Mis primeros pasos</h3>
+        <!-- EDITA AQUÍ: escribe tu historia como manicurista -->
+        <p>Cuéntanos cómo empezaste, qué te motivó y cuál fue tu primer cliente.
+Este texto es un ejemplo; reemplázalo con tu propia historia.</p>
+      </div>
+      <div class="tarjeta-texto">
+        <p class="etiqueta">Hoy</p>
+        <h3>Lo que hago y lo que aprendo</h3>
+        <!-- EDITA AQUÍ: servicios, estilos y aprendizajes -->
+        <p>Describe los servicios que ofreces, los estilos que te gustan y lo que sigues aprendiendo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TATUADORA (con enlace a la página de tatuajes) ===== -->
+  <section id="tatuajes">
+    <div class="seccion-titulo">
+      <h2>Mi camino como tatuadora</h2>
+    </div>
+    <div class="dos-columnas">
+      <div class="tarjeta-texto">
+        <p class="etiqueta">Mi arte en la piel</p>
+        <h3>Cómo llegué al tatuaje</h3>
+        <!-- EDITA AQUÍ: tu historia como tatuadora -->
+        <p>Aquí va tu recorrido como tatuadora: cómo empezó, tus estilos y lo que te inspira.</p>
+        <p style="text-align:center; margin-top:1.5rem;">
+          <!-- CAMBIA EL ENLACE por la dirección real de la página de tatuajes -->
+          <a href="https://TU-PAGINA-DE-TATUAJES.com" class="btn" data-enlace="tatuajes">Ver mis tatuajes y cotizar</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACTO Y REDES ===== -->
+  <section id="contacto" class="alt contacto">
+    <div class="seccion-titulo">
+      <h2>Sígueme</h2>
+      <p>Toca un logo para ir a mis redes</p>
+    </div>
+    <div class="redes">
+      <a href="#" data-red="instagram" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#" data-red="tiktok" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+      <a href="#" data-red="facebook" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="#" data-red="youtube" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+      <a href="#" data-red="whatsapp" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+    </div>
+    <p>Para colaboraciones o mensajes: <a href="#" data-correo>correo@ejemplo.com</a></p>
+  </section>
+
+  <footer>
+    <div class="logo">Así es Nata</div>
+    <p>© <span id="anio"></span> · Hecho con cariño</p>
+  </footer>
+
+  <script>
+    /* =====================================================================
+       CONFIGURACIÓN GENERAL: cambia aquí tus enlaces una sola vez
+       ===================================================================== */
+    const CONFIG = {
+      redes: {
+        instagram: "https://instagram.com/TU_USUARIO",
+        tiktok: "https://tiktok.com/@TU_USUARIO",
+        facebook: "https://facebook.com/TU_PAGINA",
+        youtube: "https://youtube.com/@TU_CANAL",
+        whatsapp: "https://wa.me/573000000000" // número con código de país, sin + ni espacios
+      },
+      correo: "correo@ejemplo.com",
+      paginaTatuajes: "https://TU-PAGINA-DE-TATUAJES.com"
+    };
+
+    /* =====================================================================
+       MI HISTORIA: aquí publicas tus entradas tipo diario
+       - fecha: "AAAA-MM-DD"
+       - titulo, texto: lo que quieras contar (puedes dejar "" si no hay)
+       - imagen: enlace a una foto (puedes dejarla vacía "")
+       - video: enlace de YouTube (puedes dejarlo vacío "")
+       Las entradas más nuevas van primero.
+       ===================================================================== */
+    const historia = [
+      {
+        fecha: "2026-12-20",
+        titulo: "Un día de trabajo",
+        texto: "Escribe aquí cómo fue tu día.\nPuedes usar varios párrafos: pulsa Enter.",
+        imagen: "https://picsum.photos/seed/nata-dia/1000/700", // reemplaza por tu foto
+        video: ""
+      },
+      {
+        fecha: "2026-11-10",
+        titulo: "Un video para recordar",
+        texto: "Una reflexión corta sobre este momento.",
+        imagen: "",
+        video: "" // ejemplo: "https://www.youtube.com/watch?v=XXXXXXXXXXX"
+      }
+    ];
+
+    /* =====================================================================
+       INSTAGRAM: pega aquí los enlaces de las fotos que quieras mostrar.
+       imagen = enlace directo a la foto (cópiala desde tu Instagram o gestor de fotos)
+       enlace = a qué publicación te lleva al tocarla
+       ===================================================================== */
+    const instagram = [
+      { imagen: "https://picsum.photos/seed/ig1/600/600", enlace: "https://instagram.com/TU_USUARIO" },
+      { imagen: "https://picsum.photos/seed/ig2/600/800", enlace: "https://instagram.com/TU_USUARIO" },
+      { imagen: "https://picsum.photos/seed/ig3/600/500", enlace: "https://instagram.com/TU_USUARIO" },
+      { imagen: "https://picsum.photos/seed/ig4/600/700", enlace: "https://instagram.com/TU_USUARIO" },
+      { imagen: "https://picsum.photos/seed/ig5/600/600", enlace: "https://instagram.com/TU_USUARIO" },
+      { imagen: "https://picsum.photos/seed/ig6/600/900", enlace: "https://instagram.com/TU_USUARIO" }
+    ];
+
+    /* =====================================================================
+       VIDEOS: pega el enlace de cada video (YouTube). Título opcional.
+       Si dejas url vacío, aparece el espacio "Próximamente".
+       ===================================================================== */
+    const videos = [
+      { titulo: "Mi primer video", url: "" },
+      { titulo: "Detrás de cámaras", url: "" }
+    ];
+
+    /* ===================== CÓDIGO (no hace falta tocarlo) ===================== */
+
+    // Evita que el texto escrito en las listas se interprete como HTML
+    function esc(texto) {
+      return String(texto ?? "").replace(/[&<>"']/g, c =>
+        ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    // Convierte un enlace de YouTube en enlace para insertar
+    function aEmbed(url) {
+      if (!url) return "";
+      const m = url.match(/(?:v=|youtu\.be\/|embed\/)([\w-]{6,})/);
+      return m ? `https://www.youtube.com/embed/${m[1]}` : "";
+    }
+
+    function formatearFecha(fecha) {
+      const f = new Date(fecha + "T00:00:00");
+      return f.toLocaleDateString("es-CO", { day: "numeric", month: "long", year: "numeric" });
+    }
+
+    // Historia (diario)
+    document.getElementById("listaHistoria").innerHTML = historia.map(e => {
+      const embed = aEmbed(e.video);
+      return `
+        <article class="entrada">
+          <p class="fecha">${formatearFecha(e.fecha)}</p>
+          <h3>${esc(e.titulo)}</h3>
+          ${e.imagen ? `<img src="${esc(e.imagen)}" alt="${esc(e.titulo)}">` : ""}
+          ${embed ? `<div class="video-wrap"><iframe src="${embed}" allowfullscreen title="${esc(e.titulo)}"></iframe></div>` : ""}
+          ${e.texto ? `<p class="texto">${esc(e.texto)}</p>` : ""}
+        </article>`;
+    }).join("");
+
+    // Collage de Instagram
+    document.getElementById("collage").innerHTML = instagram.map(f => `
+      <a href="${esc(f.enlace)}" target="_blank" rel="noopener">
+        <img src="${esc(f.imagen)}" alt="Publicación de Instagram" loading="lazy">
+      </a>`).join("");
+
+    // Videos
+    document.getElementById("listaVideos").innerHTML = videos.map(v => {
+      const embed = aEmbed(v.url);
+      return `
+        <div class="tarjeta">
+          ${embed
+            ? `<iframe src="${embed}" allowfullscreen title="${esc(v.titulo)}"></iframe>`
+            : `<div class="pendiente">Próximamente</div>`}
+          ${v.titulo ? `<h3>${esc(v.titulo)}</h3>` : ""}
+        </div>`;
+    }).join("");
+
+    // Enlaces de redes, correo y tatuajes (se llenan desde CONFIG)
+    document.querySelectorAll("[data-red]").forEach(a => {
+      a.href = CONFIG.redes[a.dataset.red];
+      a.target = "_blank";
+      a.rel = "noopener";
+    });
+    document.querySelector("[data-correo]").href = "mailto:" + CONFIG.correo;
+    document.querySelector("[data-correo]").textContent = CONFIG.correo;
+    document.querySelector("[data-enlace='tatuajes']").href = CONFIG.paginaTatuajes;
+
+    // Menú en celular
+    const botonMenu = document.getElementById("botonMenu");
+    const menu = document.getElementById("menu");
+    botonMenu.addEventListener("click", () => menu.classList.toggle("abierto"));
+    menu.querySelectorAll("a").forEach(a =>
+      a.addEventListener("click", () => menu.classList.remove("abierto")));
+
+    // Año del pie de página
+    document.getElementById("anio").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
